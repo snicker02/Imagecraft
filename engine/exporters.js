@@ -194,7 +194,8 @@ function paletteAtlasBlob(materials, atlas) {
 }
 
 /** Flat PNG of the mapped grid at `scale` pixels per block. */
-export function gridToPngBlob(grid, scale, gridLines) {
+/** The grid as a canvas, one scale × scale square per block. */
+export function gridToCanvas(grid, scale, gridLines) {
   const c = document.createElement('canvas');
   c.width = grid.w * scale; c.height = grid.h * scale;
   const ctx = c.getContext('2d');
@@ -213,6 +214,11 @@ export function gridToPngBlob(grid, scale, gridLines) {
     for (let x = 0; x <= grid.w; x++) { ctx.beginPath(); ctx.moveTo(x * scale + 0.5, 0); ctx.lineTo(x * scale + 0.5, c.height); ctx.stroke(); }
     for (let y = 0; y <= grid.h; y++) { ctx.beginPath(); ctx.moveTo(0, y * scale + 0.5); ctx.lineTo(c.width, y * scale + 0.5); ctx.stroke(); }
   }
+  return c;
+}
+
+export function gridToPngBlob(grid, scale, gridLines) {
+  const c = gridToCanvas(grid, scale, gridLines);
   return new Promise(res => c.toBlob(res, 'image/png'));
 }
 

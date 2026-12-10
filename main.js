@@ -713,6 +713,26 @@ function wire() {
   $('btn-structure').addEventListener('click', exportStructure);
   $('btn-tiles').addEventListener('click', exportTiles);
   $('btn-mcpack').addEventListener('click', exportPack);
+
+  // snicker-kit (kit-glue.js) builds the desktop palettes and the phone tabs from this
+  window.imagecraftKit = {
+    redraw: () => { draw2D(); drawSource(); if (viewer) viewer.dirty = true; },
+    is3D: () => $('view-3d').classList.contains('on'),
+    // the export size the kit offers first: the 3D view as shown, or the block grid at the PNG button's scale
+    size() {
+      if (this.is3D()) { const c = $('c3d'); return { w: c.width || 1, h: c.height || 1 }; }
+      if (!S.grid) return { w: 1024, h: 1024 };
+      const k = Math.max(1, Math.min(16, Math.round(2048 / Math.max(S.grid.w, S.grid.h))));
+      return { w: S.grid.w * k, h: S.grid.h * k };
+    },
+    exportCanvas(w, h) {
+      if (this.is3D()) { if (!viewer) throw new Error('nothing in 3D yet'); viewer.draw(); return { canvas: $('c3d'), smooth: true }; }
+      if (!guard()) throw new Error('load an image first');
+      const k = Math.max(1, Math.min(64, Math.ceil(Math.max(w / S.grid.w, h / S.grid.h))));
+      return { canvas: Ex.gridToCanvas(S.grid, k, S.view2d.lines), smooth: false };
+    },
+    exportName: () => Ex.safeName($('name').value),
+  };
 }
 
 /**
