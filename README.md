@@ -9,6 +9,7 @@ No dependencies, no build step, WebGL1. Same layout as IFScraft: `index.html`
 
 ## Versions
 
+- **2.0.0** — Shared desktop controls (snicker-kit): a section rail with Image, Grid, Adjust, Matching, Build, Presets, Palette and Materials as floating palettes over the stage; the kit's docked view and tabs on phones (Imagecraft had no phone layout before). Top bar: Open, Export (the block grid, or the 3D view when that tab is open, at any size as PNG/JPG/WebP), Materials, OBJ, .mcstructure, Tiles and .mcpack. The block list keeps its own rows.
 - **1.5.0** — OBJ export rewritten as OBJ + MTL + palette image in a zip.
 - **1.4.0** — Smooth, a block-unit Gaussian applied to the grid before matching.
 - **1.3.0** — Tiles .zip export, fit reporting, Fit to one structure.
@@ -30,6 +31,7 @@ python3 -m http.server 8000
 ```
 index.html            markup + stylesheet
 main.js               state, pipeline scheduling, canvases, UI wiring
+kit-glue.js           desktop palettes / phone tabs on the shared snicker-kit
 engine/
   color.js            sRGB <-> CIELAB, CIE76 / CIEDE2000 / weighted RGB, cached matcher
   palette.js          205 blocks: colours, groups, tags, modern + legacy Bedrock ids

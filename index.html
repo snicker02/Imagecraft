@@ -168,7 +168,19 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 ::-webkit-scrollbar-thumb { background: #262c37; border-radius: 6px; border: 2px solid var(--panel); }
 ::-webkit-scrollbar-track { background: transparent; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* snicker-kit (kit-glue.js): #stage (with its Blocks / 3D / Source tabs) is the kit's view; every rail section and
+   the Palette / Materials panes are palettes on desktop and tabs on phones */
+.sk-view > #stage { position: absolute; inset: 0; }
+.sk-legacy .note, .sk-legacy .btns, .sk-legacy .drop, .sk-legacy .checks, .sk-legacy .pane-head, .sk-legacy .pane-scroll, .sk-legacy .stats, .sk-legacy #tagfilters { grid-column: 1 / -1; }
+.sk-legacy.pane { display: block; }
+.sk-legacy .stats { flex-wrap: wrap; margin: 0 0 8px; }
+.sk-legacy .blocklist { max-height: 52vh; }
+.sk-view #stage > .tabs { justify-content: flex-end; padding-right: 12px; }   /* palettes open on the left */
+.sk-legacy input[type=number] { min-width: 96px; }
 </style>
+<link rel="stylesheet" href="https://snicker02.github.io/snicker-kit.css">
+<script src="https://snicker02.github.io/snicker-kit.js"></script>
   <meta name="application-name" content="Imagecraft">
 <script src="snicker-ui.js?v=1.0.1"></script>
 <!-- GoatCounter analytics (privacy-friendly, no cookies) -->
@@ -179,7 +191,7 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 <div id="app">
   <header id="bar">
     <h1>Image<span>craft</span></h1>
-    <span id="version" style="font-family:var(--mono);font-size:11px;color:var(--muted)">1.5.0</span>
+    <span id="version" style="font-family:var(--mono);font-size:11px;color:var(--muted)">2.0.0</span>
     <input id="name" type="text" value="imagecraft" spellcheck="false" aria-label="Build name">
     <div class="stats">
       <span>grid <b id="stat-size">—</b></span>
@@ -350,6 +362,7 @@ button:disabled { opacity: .45; cursor: not-allowed; }
     </div>
   </div>
 </div>
-<script type="module" src="./main.js"></script>
+<script type="module" src="./main.js?v=2.0.0"></script>
+<script type="module" src="./kit-glue.js?v=2.0.0"></script>
 </body>
 </html>
