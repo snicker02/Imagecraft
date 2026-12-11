@@ -9,6 +9,7 @@ No dependencies, no build step, WebGL1. Same layout as IFScraft: `index.html`
 
 ## Versions
 
+- **2.0.1** — Survives GPU context loss: the 3D preview rebuilds its program and re-uploads the build when the browser restores the context (common on phones after switching apps).
 - **2.0.0** — Shared desktop controls (snicker-kit): a section rail with Image, Grid, Adjust, Matching, Build, Presets, Palette and Materials as floating palettes over the stage; the kit's docked view and tabs on phones (Imagecraft had no phone layout before). Top bar: Open, Export (the block grid, or the 3D view when that tab is open, at any size as PNG/JPG/WebP), Materials, OBJ, .mcstructure, Tiles and .mcpack. The block list keeps its own rows.
 - **1.5.0** — OBJ export rewritten as OBJ + MTL + palette image in a zip.
 - **1.4.0** — Smooth, a block-unit Gaussian applied to the grid before matching.
