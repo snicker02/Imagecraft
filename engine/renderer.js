@@ -71,6 +71,36 @@ export class Viewer {
     if (!gl) throw new Error('WebGL1 is not available in this browser.');
     this.gl = gl;
 
+    this._initGL();
+    // GPU context loss (phones reclaim it when the tab is backgrounded): stop drawing,
+    // then rebuild the program and re-upload the current mesh on restore.
+    this.lost = false;
+    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.lost = true; });
+    canvas.addEventListener('webglcontextrestored', () => {
+      this._initGL();
+      if (this._mesh) { gl.bindBuffer(gl.ARRAY_BUFFER, this.buf); gl.bufferData(gl.ARRAY_BUFFER, this._mesh.data, gl.STATIC_DRAW); }
+      this.lost = false;
+      this.dirty = true;
+    });
+    this.verts = 0;
+    this.proj = new Float32Array(16);
+    this.view = new Float32Array(16);
+
+    this.center = [0, 0, 0];
+    this.dist = 40;
+    this.yaw = 0.0;
+    this.pitch = 0.22;
+    this.ambient = 0.45;
+    this.bg = [0.055, 0.063, 0.078];
+    this.dirty = true;
+
+    this._bindInput();
+    this._loop = this._loop.bind(this);
+    requestAnimationFrame(this._loop);
+  }
+
+  _initGL() {
+    const gl = this.gl;
     const prog = gl.createProgram();
     gl.attachShader(prog, compile(gl, gl.VERTEX_SHADER, VS));
     gl.attachShader(prog, compile(gl, gl.FRAGMENT_SHADER, FS));
@@ -89,25 +119,11 @@ export class Viewer {
       amb: gl.getUniformLocation(prog, 'uAmbient'),
     };
     this.buf = gl.createBuffer();
-    this.verts = 0;
-    this.proj = new Float32Array(16);
-    this.view = new Float32Array(16);
-
-    this.center = [0, 0, 0];
-    this.dist = 40;
-    this.yaw = 0.0;
-    this.pitch = 0.22;
-    this.ambient = 0.45;
-    this.bg = [0.055, 0.063, 0.078];
-    this.dirty = true;
-
-    this._bindInput();
-    this._loop = this._loop.bind(this);
-    requestAnimationFrame(this._loop);
   }
 
   setMesh(mesh, vox) {
     const gl = this.gl;
+    this._mesh = mesh;
     gl.bindBuffer(gl.ARRAY_BUFFER, this.buf);
     gl.bufferData(gl.ARRAY_BUFFER, mesh.data, gl.STATIC_DRAW);
     this.verts = mesh.verts;
@@ -172,7 +188,7 @@ export class Viewer {
 
   _loop() {
     this.resize();
-    if (this.dirty) { this.draw(); this.dirty = false; }
+    if (this.dirty && !this.lost) { this.draw(); this.dirty = false; }
     requestAnimationFrame(this._loop);
   }
 
