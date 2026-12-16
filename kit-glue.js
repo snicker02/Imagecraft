@@ -49,7 +49,7 @@ function start() {
   $('pane-pal').classList.add('on'); $('pane-mat').classList.add('on');
   sections.push({ id: 'ic-palette', title: 'Palette', icon: 'color', el: $('pane-pal') }, { id: 'ic-materials', title: 'Materials', icon: 'save', el: $('pane-mat') });
   const kit = window.SnickerKit.create({
-    app: 'Imagecraft', version: '2.0.0',
+    app: 'Imagecraft', version: '2.0.1',
     viewer: $('stage'),
     sections,
     presets: false,
